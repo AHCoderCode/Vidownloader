@@ -53,24 +53,12 @@
 
     var text = document.createElement("span");
     text.textContent = platform === "YouTube"
-      ? "YouTube link ready. This website cannot turn a watch page into an MP4 file."
-      : platform + " link ready. Use the platform's permitted save or export options.";
+      ? "This is a YouTube watch link, not a direct video-file link. Vidownloader cannot fetch the video from this page."
+      : platform + " links must be saved using options provided by that platform.";
     row.appendChild(text);
 
-    addExternalLink(row, url, "Open this video");
+    addExternalLink(row, url, "Open video");
     host.appendChild(row);
-
-    if (platform === "YouTube") {
-      var studio = document.createElement("div");
-      studio.className = "instagram-export-link";
-      addExternalLink(studio, "https://studio.youtube.com/", "Open YouTube Studio to download your own uploads");
-      host.appendChild(studio);
-
-      var youtubeHelp = document.createElement("div");
-      youtubeHelp.className = "instagram-export-link";
-      addExternalLink(youtubeHelp, "https://support.google.com/youtube/answer/56100", "YouTube download instructions");
-      host.appendChild(youtubeHelp);
-    }
 
     if (platform === "Instagram") {
       var help = document.createElement("div");
@@ -98,7 +86,7 @@
     var button = byId("download-button");
     if (!button) return;
     if (platform === "YouTube") {
-      button.innerHTML = '<span aria-hidden="true">↗</span> Open YouTube download options <span class="button-arrow">→</span>';
+      button.innerHTML = '<span aria-hidden="true">!</span> YouTube link not supported';
     } else {
       button.innerHTML = '<span aria-hidden="true">↓</span> Download video <span class="button-arrow">→</span>';
     }
@@ -189,16 +177,11 @@
       if (platform) {
         showPlatformGuidance(platform, value);
         if (platform === "YouTube") {
-          setStatus("notice", "For videos you uploaded, YouTube allows MP4 downloads from Studio → Content → video menu → Download. This button is opening Studio now. Other creators' videos cannot be downloaded as MP4 through YouTube's official tool.");
-          // This call occurs directly inside the user's click handler so the
-          // browser is allowed to open the official YouTube destination.
-          window.open("https://studio.youtube.com/", "_blank", "noopener,noreferrer");
+          setStatus("error", "This YouTube page link cannot be downloaded here. Paste a direct MP4, WebM, or MOV video-file URL instead.");
         } else if (platform === "Instagram") {
-          setStatus("notice", "For a Reel where the creator allows downloads, open the Reel and choose Share → Download in Instagram. Private or download-disabled posts are not available here.");
-          window.open(value, "_blank", "noopener,noreferrer");
+          setStatus("notice", "This Instagram post link is not a direct video file. Use Instagram's in-app download option when the creator permits it.");
         } else {
-          setStatus("notice", "Use TikTok's Save video option when the creator has enabled it, or its account export for your own videos.");
-          window.open(value, "_blank", "noopener,noreferrer");
+          setStatus("notice", "This TikTok post link is not a direct video file. Use the platform's Save video option when the creator allows it.");
         }
         return;
       }
