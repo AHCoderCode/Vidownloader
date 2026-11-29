@@ -9,8 +9,8 @@ const PLATFORM_INFO = {
   },
   Instagram: {
     domain: "instagram.com",
-    description: "Use Instagram's built-in save/download option when available, or export your own account content from Instagram's settings.",
-    action: "Open Instagram",
+    description: "For a public Reel where the creator allows downloads, open the Reel in Instagram and use Share → Download. Private or download-disabled posts are not available through that feature.",
+    action: "Open this post",
     href: "https://www.instagram.com/"
   },
   TikTok: {
@@ -247,8 +247,13 @@ function App() {
                   <div className="platform-detected">
                     <PlatformMark name={detectedPlatform} />
                     <span><strong>{detectedPlatform} link detected.</strong> This link needs the platform's own save or export feature.</span>
-                    <a href={activePlatformInfo.href} target="_blank" rel="noreferrer">Open <ArrowUpRight /></a>
+                    <a href={sourceUrl} target="_blank" rel="noreferrer">Open this post <ArrowUpRight /></a>
                   </div>
+                {detectedPlatform === "Instagram" && (
+                  <a className="instagram-export-link" href="https://help.instagram.com/181231772500920" target="_blank" rel="noreferrer">
+                    Export your own Instagram videos <ArrowUpRight />
+                  </a>
+                )}
                 )}
 
                 <label className="permission-check">
