@@ -7,7 +7,7 @@ A clean, ad-free web app for downloading **direct video-file URLs** that the vis
 - Accepts a direct, publicly reachable HTTP/HTTPS video-file URL.
 - Downloads supported video files through a same-origin streaming API endpoint.
 - Supports common video formats such as MP4, WebM, MOV, MKV, AVI and 3GP, subject to the source's response headers.
-- Detects YouTube, Instagram and TikTok page links and explains the platform-native save/export routes instead of pretending those page URLs are direct media files.
+- Recognizes YouTube, Instagram and TikTok page links. The YouTube button opens YouTube Studio and its official upload-download instructions; social watch/post URLs are not treated as direct media files.
 - Requires an explicit ownership/permission confirmation before a download.
 - Has no accounts, ads, analytics SDKs, or saved download history.
 - Includes responsive layouts, keyboard focus styles, reduced-motion support, and accessible status messages.
@@ -16,7 +16,7 @@ A clean, ad-free web app for downloading **direct video-file URLs** that the vis
 
 This is **not** an arbitrary YouTube / Instagram / TikTok downloader. Their official interfaces do not provide a general public endpoint that converts any post URL into a downloadable video file. YouTube's terms restrict downloading except where the service permits it or the rights holder / law authorizes it. Instagram and TikTok provide account-authorized or creator-authorized workflows, not a universal downloader for every public post.
 
-The app therefore detects those social links and directs people to the relevant platform's own save or export controls. It does not scrape social pages, defeat access controls, remove DRM, or use unofficial extraction services.
+The app therefore detects those social links and directs people to the relevant platform's own save or export controls. For YouTube, the primary action opens YouTube Studio; YouTube's official help says only videos uploaded by the signed-in user can be downloaded as MP4 through Studio, while other users' videos cannot be downloaded using that feature. It does not scrape social pages, defeat access controls, remove DRM, or use unofficial extraction services.
 
 ## Run locally
 
