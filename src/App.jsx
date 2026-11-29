@@ -24,7 +24,7 @@ const PLATFORM_INFO = {
 function detectPlatform(value) {
   try {
     const host = new URL(value).hostname.toLowerCase().replace(/^www\./, "");
-    if (host === "youtu.be" || host.endsWith("youtube.com")) return "YouTube";
+    if (host === "youtu.be" || host === "youtube.com" || host.endsWith(".youtube.com")) return "YouTube";
     if (host === "instagram.com" || host.endsWith(".instagram.com")) return "Instagram";
     if (host === "tiktok.com" || host.endsWith(".tiktok.com")) return "TikTok";
   } catch {
