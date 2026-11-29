@@ -70,10 +70,11 @@ async function resolvePublicIPv4(hostname) {
   if (ipVersion === 6) throw new Error("IPv6 destinations are not supported by this downloader.");
 
   const records = await dns.lookup(host, { all: true, verbatim: true });
-  if (!records.length || records.some((record) => record.family !== 4 || !isPublicIPv4(record.address))) {
-    throw new Error("This host does not resolve to a permitted public address.");
+  const ipv4Records = records.filter((record) => record.family === 4);
+  if (!ipv4Records.length || ipv4Records.some((record) => !isPublicIPv4(record.address))) {
+    throw new Error("This host does not resolve to a permitted public IPv4 address.");
   }
-  return records[0].address;
+  return ipv4Records[0].address;
 }
 
 async function validateUrl(url) {
@@ -229,7 +230,6 @@ export default async function handler(req, res) {
   res.setHeader("Content-Disposition", "attachment; filename=\"" + asciiFilename + "\"; filename*=UTF-8''" + encodedFilename);
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Access-Control-Allow-Origin", "same-origin");
   if (contentLength > 0) res.setHeader("Content-Length", String(contentLength));
 
   let transferred = 0;
