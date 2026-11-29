@@ -86,6 +86,11 @@ h1 span { color: transparent; background: linear-gradient(100deg, #b8aaff 6%, #8
 .platform-detected strong { color: #dedbff; }
 .platform-detected a { display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto; margin-left: auto; color: #b8adff; font-weight: 700; white-space: nowrap; }
 .platform-detected a svg, .platform-link svg { width: 13px; height: 13px; }
+
+.instagram-export-link { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0 43px; color: #b5aaff; font-size: 9px; font-weight: 600; }
+.instagram-export-link svg { width: 13px; height: 13px; }
+.instagram-export-link:hover { color: #e0dbff; text-decoration: underline; text-underline-offset: 3px; }
+
 .platform-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; color: #f5f3ff; font-size: 18px; font-weight: 700; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.07); }
 .platform-youtube { color: #ff777f; background: rgba(255,83,96,.1); }
 .platform-instagram { color: #ef9acb; background: rgba(222,105,175,.1); }
