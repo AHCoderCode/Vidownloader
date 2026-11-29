@@ -244,16 +244,18 @@ function App() {
                 </label>
 
                 {detectedPlatform && activePlatformInfo && (
-                  <div className="platform-detected">
-                    <PlatformMark name={detectedPlatform} />
-                    <span><strong>{detectedPlatform} link detected.</strong> This link needs the platform's own save or export feature.</span>
-                    <a href={sourceUrl} target="_blank" rel="noreferrer">Open this post <ArrowUpRight /></a>
-                  </div>
-                {detectedPlatform === "Instagram" && (
-                  <a className="instagram-export-link" href="https://help.instagram.com/181231772500920" target="_blank" rel="noreferrer">
-                    Export your own Instagram videos <ArrowUpRight />
-                  </a>
-                )}
+                  <>
+                    <div className="platform-detected">
+                      <PlatformMark name={detectedPlatform} />
+                      <span><strong>{detectedPlatform} link detected.</strong> This link needs the platform's own save or export feature.</span>
+                      <a href={sourceUrl} target="_blank" rel="noreferrer">Open this post <ArrowUpRight /></a>
+                    </div>
+                    {detectedPlatform === "Instagram" && (
+                      <a className="instagram-export-link" href="https://help.instagram.com/181231772500920" target="_blank" rel="noreferrer">
+                        Export your own Instagram videos <ArrowUpRight />
+                      </a>
+                    )}
+                  </>
                 )}
 
                 <label className="permission-check">
