@@ -1,15 +1,58 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090b14" />
-    <meta name="description" content="A clean, ad-free video downloader for direct video file links. No account, no clutter." />
-    <title>Vidownloader — Save videos simply</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<meta name="description" content="A clean, ad-free video downloader for direct video file links.">
+<title>Vidownloader — Save videos simply</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+<a class="brand" href="/" aria-label="Vidownloader home"><span class="brand-mark"><svg viewBox="0 0 36 36"><rect x="2" y="2" width="32" height="32" rx="11" fill="#756df3"/><path d="M15 10.5L25 18L15 25.5Z" fill="white"/></svg></span><span>vi<span class="brand-accent">downloader</span></span></a>
+<nav class="top-nav"><a href="#how-it-works">How it works</a><a href="#supported-links">Supported links</a></nav>
+<div class="header-status"><span class="status-dot"></span> Free · No ads</div>
+</header>
+<main>
+<section class="hero-section">
+<div class="hero-content">
+<div class="eyebrow"><span class="eyebrow-spark">✦</span> A simpler way to save videos</div>
+<h1>Your videos.<br><span>Saved simply.</span></h1>
+<p class="hero-copy">One clean place for direct video downloads. No account, no pop-ups, no clutter — just the link and the file.</p>
+<div class="download-panel">
+<div class="panel-heading"><div class="panel-icon">↗</div><div><strong>Paste your video link</strong><span>Use a direct link to a video file you can access.</span></div></div>
+<form id="download-form" novalidate>
+<label class="url-input-wrap" for="video-url"><span class="input-link-icon">↗</span><input id="video-url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/my-video.mp4"><button class="clear-input" id="clear-url" type="button" aria-label="Clear link" hidden>×</button></label>
+<div id="platform-guidance" hidden></div>
+<label class="permission-check" for="permission-confirm"><input id="permission-confirm" type="checkbox"><span class="custom-check">✓</span><span>I own this video or have permission to download it.</span></label>
+<button class="download-button" id="download-button" type="submit"><span>↓</span> Download video <span class="button-arrow">→</span></button>
+</form>
+<div id="download-status" class="status-message" role="status" aria-live="polite" hidden></div>
+<div class="panel-footnote"><span><span class="tiny-lock">◆</span> Links are processed only to deliver your download.</span><span>Up to 100 MB per file</span></div>
+</div>
+<div class="trust-row"><span><i class="trust-check">✓</i> No sign-up</span><span><i class="trust-check">✓</i> No ads</span><span><i class="trust-check">✓</i> No download history stored</span></div>
+</div>
+<div class="hero-visual" aria-hidden="true"><div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div><div class="visual-glow"></div><div class="video-card"><div class="video-card-top"><span class="video-card-dot"></span><span class="video-card-dot"></span><span class="video-card-dot"></span><span class="video-card-label">YOUR FILE</span></div><div class="video-preview"><div class="preview-grid"></div><div class="preview-play">▶</div><div class="preview-shape shape-one"></div><div class="preview-shape shape-two"></div></div><div class="file-info"><div class="file-type">MP4</div><div class="file-lines"><span></span><span></span></div><div class="file-check">✓</div></div><div class="download-progress"><span></span></div><div class="download-complete">✓ Ready to save</div></div><div class="floating-tag tag-one">✦ Clean &amp; simple</div><div class="floating-tag tag-two">◇ No account needed</div></div>
+</section>
+<section class="platform-section" id="supported-links">
+<div class="section-kicker">LINK COMPATIBILITY</div><div class="section-heading-row"><div><h2>Know what works.</h2><p>We’ll tell you clearly before you start.</p></div><span class="compatibility-note"><span class="status-dot"></span> Honest compatibility</span></div>
+<div class="platform-grid">
+<article class="platform-card"><div class="platform-card-top"><span class="direct-icon">↓</span><span class="availability available">Supported</span></div><h3>Direct video links</h3><p>Publicly reachable MP4, WebM, MOV and other supported video files.</p><span class="card-detail">Secure download proxy</span></article>
+<article class="platform-card"><div class="platform-card-top"><span class="platform-mark platform-youtube">▶</span><span class="availability limited">Platform only</span></div><h3>YouTube</h3><p>Use YouTube’s own download options or YouTube Studio for your uploads.</p><a class="platform-link" href="https://www.youtube.com/" target="_blank" rel="noreferrer">Open YouTube ↗</a></article>
+<article class="platform-card"><div class="platform-card-top"><span class="platform-mark platform-instagram">◎</span><span class="availability limited">Platform only</span></div><h3>Instagram</h3><p>For Reels where downloading is enabled, use Instagram’s Share → Download option.</p><a class="platform-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Open Instagram ↗</a></article>
+<article class="platform-card"><div class="platform-card-top"><span class="platform-mark platform-tiktok">♪</span><span class="availability limited">Platform only</span></div><h3>TikTok</h3><p>Use Save video when the creator has enabled it, or export your own account data.</p><a class="platform-link" href="https://www.tiktok.com/" target="_blank" rel="noreferrer">Open TikTok ↗</a></article>
+</div>
+<p class="platform-disclaimer">Social platforms control how their content can be saved. Vidownloader does not bypass access controls or download restricted posts.</p>
+</section>
+<section class="how-section" id="how-it-works"><div class="section-kicker">MADE TO BE SIMPLE</div><h2>Three steps. That’s it.</h2><p class="how-intro">No extensions, confusing settings, or account creation.</p><div class="steps-grid"><div class="step-card"><span class="step-number">01</span><div class="step-icon">↗</div><h3>Copy a direct link</h3><p>Get a direct video-file URL from a source you own or may use.</p></div><div class="step-card"><span class="step-number">02</span><div class="step-icon">✓</div><h3>Confirm permission</h3><p>Confirm you have the right to save the video.</p></div><div class="step-card"><span class="step-number">03</span><div class="step-icon">↓</div><h3>Save your file</h3><p>Your browser receives the video, ready to save.</p></div></div></section>
+<section class="privacy-strip"><div class="privacy-icon">✓</div><div><strong>Designed with privacy in mind.</strong><p>No accounts, ad trackers, or stored download history.</p></div><span class="privacy-badge">NO ADS. NO TRACKERS.</span></section>
+</main>
+<footer class="footer"><a class="brand footer-brand" href="/">vi<span class="brand-accent">downloader</span></a><span class="footer-copy">A small tool for videos you’re allowed to save.</span><span class="footer-right">Built to be simple ✦</span></footer>
+</div>
+<noscript><div style="position:fixed;left:12px;right:12px;bottom:12px;padding:14px;background:#242744;color:#fff;border:1px solid #8175df;border-radius:12px;font:14px Arial,sans-serif;z-index:9999">JavaScript must be enabled to use downloads.</div></noscript>
+</body></html>
