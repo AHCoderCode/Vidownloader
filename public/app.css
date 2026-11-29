@@ -250,3 +250,10 @@ h1 span { color: transparent; background: linear-gradient(100deg, #b8aaff 6%, #8
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+[hidden] { display: none !important; }
+.platform-detected { flex-wrap: wrap; }
+.platform-detected > span:nth-child(2) { flex: 1 1 125px; }
+.platform-detected a { overflow-wrap: anywhere; }
+.instagram-export-link { display: flex; margin: 9px 0 0 42px; }
+.status-message { overflow-wrap: anywhere; }
