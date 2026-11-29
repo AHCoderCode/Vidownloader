@@ -105,7 +105,13 @@ function requestOnce(url, pinnedAddress) {
       },
       agent: false,
       servername: url.protocol === "https:" ? url.hostname : undefined,
-      lookup: (_hostname, _options, callback) => callback(null, pinnedAddress, 4)
+      lookup: (_hostname, options, callback) => {
+        if (options && options.all) {
+          callback(null, [{ address: pinnedAddress, family: 4 }]);
+        } else {
+          callback(null, pinnedAddress, 4);
+        }
+      }
     }, resolve);
 
     request.setTimeout(TIMEOUT_MS, () => request.destroy(new Error("The source server took too long to respond.")));
